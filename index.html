@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HNE Zero | Proactive AI Chief of Staff</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Global Message Area for user-friendly notifications -->
+    <div id="app-messages"></div>
+
+    <!-- 1. LANDING PAGE STATE -->
+    <section id="section-landing" class="app-section active">
+        <div class="landing-container">
+            <header class="landing-header">
+                <div class="logo-wrapper">
+                    <i class="fa-solid fa-atom logo-icon"></i>
+                    <span>HNE Zero</span>
+                </div>
+                <button class="btn btn-secondary" onclick="navigateTo('auth')">Sign In</button>
+            </header>
+
+            <div class="hero-section">
+                <span class="hero-tag">AI Chief of Staff</span>
+                <h1 class="hero-title">Spent less time deciding,<br>more time <span
+                        class="text-gradient">executing.</span></h1>
+                <p class="hero-subtitle">HNE Zero is your proactive executive command center. We aggregate your
+                    communications, prioritize daily actions, draft critical responses, and mentor your professional
+                    roadmap.</p>
+                <div class="hero-ctas">
+                    <button class="btn btn-primary" onclick="navigateTo('auth')">Get Started</button>
+                    <button class="btn btn-secondary" onclick="alert('Feature coming soon!')">Watch Demo</button>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <h3>AI Email Hub</h3>
+                    <p>Connect major communication platforms. Summarize incoming requests, classify urgency, and
+                        generate smart responses automatically.</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Decision Intelligence</h3>
+                    <p>Continuous analysis of your inbox, schedules, and objectives to recommend optimal next steps
+                        and
+                        eliminate cognitive load.</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+                    <h3>Skills & Career Coach</h3>
+                    <p>Build progression paths, identify competence gaps, track roadmaps, and receive proactive
+                        growth
+                        recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. AUTHENTICATION SECTION -->
+    <section id="section-auth" class="app-section">
+        <div class="auth-section">
+            <div class="glass-panel auth-card">
+                <div class="auth-header">
+                    <div class="logo-wrapper" style="justify-content: center;">
+                        <i class="fa-solid fa-atom logo-icon"></i>
+                        <span>HNE Zero</span>
+                    </div>
+
+                    <!-- Login / Sign Up toggle tabs -->
+                    <div class="auth-tabs">
+                        <button id="auth-tab-login" class="auth-tab active" onclick="switchAuthMode('login')">Sign In</button>
+                        <button id="auth-tab-signup" class="auth-tab" onclick="switchAuthMode('signup')">Sign Up</button>
+                    </div>
+                </div>
+
+                <div class="auth-social-buttons">
+                    <button class="btn-social" onclick="handleGoogleLogin()">
+                        <i class="fa-brands fa-google text-gradient"></i> Continue with Google
+                    </button>
+                    <button class="btn-social"
+                        onclick="alert('Microsoft 365 Social Auth initialization...'); startOnboarding();">
+                        <i class="fa-brands fa-microsoft text-gradient"></i> Continue with Microsoft 365
+                    </button>
+                    <button class="btn-social"
+                        onclick="alert('LinkedIn Social Auth initialization...'); startOnboarding();">
+                        <i class="fa-brands fa-linkedin text-gradient"></i> Continue with LinkedIn
+                    </button>
+                </div>
+
+                <div class="auth-divider">or use credentials</div>
+
+                <form id="auth-form" onsubmit="event.preventDefault(); submitAuthForm();">
+                    <div class="form-group">
+                        <label for="auth-email">Corporate Email</label>
+                        <input type="email" id="auth-email" class="form-input" placeholder="name@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password">Password</label>
+                        <input type="password" id="auth-password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                </form>
+
+                <p class="auth-switch-hint" id="auth-switch-hint">
+                    Don't have an account?
+                    <a href="#" onclick="event.preventDefault(); switchAuthMode('signup')">Sign up free</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FIRST-TIME USER ONBOARDING WIZARD -->
+    <section id="section-onboarding" class="app-section">
+        <div class="onboarding-container">
+            <div class="onboarding-progress-bar">
+                <div class="progress-track" id="progressTrack"></div>
+                <div class="progress-step active" data-step="1">1</div>
+                <div class="progress-step" data-step="2">2</div>
+                <div class="progress-step" data-step="3">3</div>
+                <div class="progress-step" data-step="4">4</div>
+                <div class="progress-step" data-step="5">5</div>
+            </div>
+
+            <div class="glass-panel onboarding-wizard">
+                <!-- Step 1: Welcome & Setup Preferences -->
+                <div class="wizard-step active" id="wizard-step-1">
+                    <h2>What should HNE Zero assist with?</h2>
+                    <p class="step-desc">Customize your AI priority filters and command center targets.</p>
+
+                    <div class="options-grid">
+                        <div class="option-select-card" onclick="toggleOption(this)" data-val="Productivity">
+                            <div class="checkbox"></div>
+                            <span>Productivity</span>
+                        </div>
+                        <div class="option-select-card" onclick="toggleOption(this)" data-val="Career Growth">
+                            <div class="checkbox"></div>
+                            <span>Career Growth</span>
+                        </div>
+                        <div class="option-select-card" onclick="toggleOption(this)" data-val="Email Management">
+                            <div class="checkbox"></div>
+                            <span>Email Management</span>
+                        </div>
+                        <div class="option-select-card" onclick="toggleOption(this)" data-val="Team Leadership">
+                            <div class="checkbox"></div>
+                            <span>Team Leadership</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Connections -->
+                <div class="wizard-step" id="wizard-step-2">
+                    <h2>Connect accounts securely</h2>
+                    <p class="step-desc">Allows the proactive agent model to analyze mail flows and target
+                        milestones.
+                    </p>
+
+                    <div class="integrations-grid">
+                        <div class="integration-row">
+                            <div class="integration-info">
+                                <i class="fa-brands fa-google" style="color: #ea4335;"></i>
+                                <div>
+                                    <span>Gmail & Calendar</span>
+                                    <p>Read priority mails, parse action deadlines.</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-connect" onclick="connectService(this)">Connect</button>
+                        </div>
+                        <div class="integration-row">
+                            <div class="integration-info">
+                                <i class="fa-brands fa-microsoft" style="color: #0078d4;"></i>
+                                <div>
+                                    <span>Outlook & MS Teams</span>
+                                    <p>Centralize chats and meetings calendar.</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-connect" onclick="connectService(this)">Connect</button>
+                        </div>
+                        <div class="integration-row">
+                            <div class="integration-info">
+                                <i class="fa-brands fa-slack" style="color: #4a154b;"></i>
+                                <div>
+                                    <span>Slack Workspace</span>
+                                    <p>Reconcile internal tasks and mentions.</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-connect" onclick="connectService(this)">Connect</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Career Profile -->
+                <div class="wizard-step" id="wizard-step-3">
+                    <h2>Set your career objectives</h2>
+                    <p class="step-desc">Establish your current capabilities and desired progression milestones.</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Current Role</label>
+                            <input type="text" id="setup-current-role" class="form-input"
+                                placeholder="e.g. Senior Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label>Target Desired Role</label>
+                            <input type="text" id="setup-target-role" class="form-input"
+                                placeholder="e.g. Staff Architect">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Years of Experience</label>
+                            <input type="number" id="setup-experience" class="form-input" placeholder="5">
+                        </div>
+                        <div class="form-group">
+                            <label>Primary Focus Industry</label>
+                            <input type="text" id="setup-industry" class="form-input" placeholder="e.g. SaaS / FinTech">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Assessment Generation -->
+                <div class="wizard-step" id="wizard-step-4">
+                    <h2>AI Skills assessment</h2>
+                    <p class="step-desc">Simulated assessment results generated from connected workspaces.</p>
+
+                    <div class="assessment-results">
+                        <div class="metric-bar-group">
+                            <div class="metric-header">
+                                <span>System Architecture Competence</span>
+                                <span class="metric-val">74%</span>
+                            </div>
+                            <div class="metric-track">
+                                <div class="metric-fill" id="metric-fill-1"></div>
+                            </div>
+                        </div>
+                        <div class="metric-bar-group">
+                            <div class="metric-header">
+                                <span>Multi-Tenant RLS & Security</span>
+                                <span class="metric-val">62%</span>
+                            </div>
+                            <div class="metric-track">
+                                <div class="metric-fill" id="metric-fill-2"></div>
+                            </div>
+                        </div>
+                        <div class="metric-bar-group">
+                            <div class="metric-header">
+                                <span>AI Agent Workflows</span>
+                                <span class="metric-val">80%</span>
+                            </div>
+                            <div class="metric-track">
+                                <div class="metric-fill" id="metric-fill-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Workspace Initialization -->
+                <div class="wizard-step" id="wizard-step-5">
+                    <h2>Initializing workplace dashboard</h2>
+                    <p class="step-desc">Assembling emails, tasks, and career guidelines.</p>
+
+                    <div class="init-loader-box">
+                        <div class="spinner"></div>
+                        <div class="init-steps">
+                            <div class="init-step-item pending" id="init-step-mail">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i> Reading recent inbox items...
+                            </div>
+                            <div class="init-step-item pending" id="init-step-task">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i> Extracting calendar meeting
+                                tasks...
+                            </div>
+                            <div class="init-step-item pending" id="init-step-roadmap">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i> Mapping promotion checkpoints...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="wizard-footer">
+                    <button class="btn btn-secondary" id="btn-wizard-prev" onclick="prevWizardStep()">Back</button>
+                    <button class="btn btn-primary" id="btn-wizard-next" onclick="nextWizardStep()">Next</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EXECUTIVE DASHBOARD PANEL -->
+    <section id="section-dashboard" class="app-section">
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-brand">
+                    <div class="antigravity-logo-icon">A</div>
+                    <h2>Antigravity</h2>
+                </div>
+
+                <div class="sidebar-menu">
+                    <button class="menu-item" onclick="switchTab('focus')"><i class="fa-solid fa-house"></i>
+                        Home</button>
+                    <button class="menu-item active" onclick="switchTab('focus')"><i
+                            class="fa-solid fa-table-columns"></i> Antigravity</button>
+                    <button class="menu-item" onclick="switchTab('decisions')"><i class="fa-solid fa-chart-simple"></i>
+                        Markets</button>
+                    <button class="menu-item" onclick="switchTab('emails')"><i class="fa-solid fa-user-group"></i>
+                        Updates</button>
+                    <button class="menu-item" onclick="switchTab('tasks')"><i
+                            class="fa-solid fa-square-poll-horizontal"></i> Options</button>
+                    <button class="menu-item" onclick="switchTab('career')"><i class="fa-solid fa-file-invoice"></i>
+                        Leaves</button>
+                    <button class="menu-item"><i class="fa-solid fa-address-book"></i> Contacts</button>
+                    <button class="menu-item"><i class="fa-solid fa-shield-halved"></i> Security</button>
+                </div>
+
+                <div class="sidebar-footer">
+                    <button class="menu-item"><i class="fa-solid fa-gear"></i> Settings</button>
+                    <div class="sidebar-user-avatar">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                            alt="User Profile">
+                    </div>
+                </div>
+            </aside>
+
+            <main class="workspace-container">
+                <header class="header-bar">
+                    <div class="header-nav-tabs">
+                        <span class="nav-tab active">Today</span>
+                        <span class="nav-tab">Retoos</span>
+                        <div class="search-actions-container">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" placeholder="Search Actions" class="search-actions-input">
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="action-icon-btn"><i class="fa-regular fa-circle-question"></i></button>
+                        <button class="action-icon-btn badge-bell"><i class="fa-regular fa-bell"></i></button>
+                        <button class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                        <div class="user-profile-pic">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80"
+                                alt="User">
+                        </div>
+                    </div>
+                </header>
+
+                <div class="dashboard-view-pane">
+                    <!-- TAB 1: TODAY'S FOCUS -->
+                    <div id="tab-focus" class="tab-content" style="display: block;">
+                        <div class="main-dashboard-grid">
+
+                            <!-- Left Area -->
+                            <div class="left-dashboard-column">
+                                <span class="focus-subtitle">Today's Focus</span>
+                                <h1 class="focus-title">Good morning, John.</h1>
+                                <p class="focus-description">Connect emails. 7.Them you tharts urgent esaiilies,
+                                    perens
+                                    all oud beadlinds, and long on exfferencetits, and effeos, you dualiable pooks.
+                                </p>
+
+                                <div class="focus-bullet-list">
+                                    <div class="bullet-item green">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Urgent emails, Tasks and deadlines</span>
+                                    </div>
+                                    <div class="bullet-item green">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Urgent emails, tasks, 3 critical alerts deadlines</span>
+                                    </div>
+                                    <div class="bullet-item purple">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Permanent email tasks and deadlines</span>
+                                    </div>
+                                </div>
+
+                                <!-- Non-Priority Objectives -->
+                                <div class="objectives-widget-card glass-panel">
+                                    <div class="widget-header">
+                                        <div class="objectives-title-group">
+                                            <h3>Non-Priority Objectives</h3>
+                                            <span class="objectives-subtitle">2 active reward points</span>
+                                        </div>
+                                        <button class="btn btn-rew-all">Rew as All</button>
+                                    </div>
+
+                                    <div class="objectives-list">
+                                        <!-- Objective Item 1 -->
+                                        <div class="objective-item border-green">
+                                            <div class="objective-left">
+                                                <div class="custom-checkbox checked"><i class="fa-solid fa-check"></i>
+                                                </div>
+                                                <div class="objective-text-group">
+                                                    <span class="objective-name">Verify comp data parameters with
+                                                        Marcus</span>
+                                                </div>
+                                            </div>
+                                            <span class="badge badge-orange"><i class="fa-solid fa-caret-up"></i>
+                                                51%</span>
+                                        </div>
+
+                                        <!-- Objective Item 2 -->
+                                        <div class="objective-item border-orange">
+                                            <div class="objective-left">
+                                                <div class="custom-checkbox"></div>
+                                                <div class="objective-text-group">
+                                                    <span class="objective-name">Verify comp data parameters
+                                                        loops</span>
+                                                    <span class="objective-desc">Either records, 1 points</span>
+                                                </div>
+                                            </div>
+                                            <span class="badge badge-orange"><i class="fa-solid fa-caret-up"></i>
+                                                6%</span>
+                                        </div>
+
+                                        <!-- Objective Item 3 -->
+                                        <div class="objective-item border-purple">
+                                            <div class="objective-left">
+                                                <div class="custom-checkbox"></div>
+                                                <div class="objective-text-group">
+                                                    <span class="objective-name">Demo file coverage
+                                                        validation</span>
+                                                    <span class="objective-desc">Others 10 users, 1 points</span>
+                                                </div>
+                                            </div>
+                                            <span class="badge badge-green"><i class="fa-solid fa-caret-up"></i>
+                                                8%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Area -->
+                            <div class="right-dashboard-column">
+                                <div class="top-row-flex">
+                                    <!-- Pamela Floating Card -->
+                                    <div class="floating-user-card glass-panel">
+                                        <div class="user-card-header">
+                                            <div class="folder-badge"><i class="fa-solid fa-folder-open"></i> Pamela
+                                            </div>
+                                        </div>
+                                        <div class="user-card-body">
+                                            <div class="user-avatar-small">
+                                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                                                    alt="Pamela">
+                                            </div>
+                                            <div class="user-card-lines">
+                                                <div class="skeleton-line short"></div>
+                                                <div class="skeleton-line long"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="all-rest-dropdown-container">
+                                        <button class="btn btn-dropdown">All Rest <i
+                                                class="fa-solid fa-chevron-down"></i></button>
+
+                                        <!-- Compare/Coaching Floating Card -->
+                                        <div class="compare-card glass-panel">
+                                            <div class="compare-icon"><i class="fa-solid fa-user-ninja"></i> Compare
+                                            </div>
+                                            <div class="compare-lines">
+                                                <div class="skeleton-line long"></div>
+                                                <div class="skeleton-line short"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Widgets Grid for Charts -->
+                                <div class="widgets-subgrid">
+
+                                    <!-- Quick Stats Line Chart -->
+                                    <div class="glass-panel chart-widget-card">
+                                        <div class="chart-header">
+                                            <h3>Quick Stats</h3>
+                                            <span class="chart-val-hint">80%</span>
+                                        </div>
+
+                                        <div class="line-chart-container">
+                                            <svg viewBox="0 0 300 120" class="line-chart-svg">
+                                                <!-- Grid Lines -->
+                                                <line x1="0" y1="20" x2="300" y2="20" stroke="rgba(255,255,255,0.05)"
+                                                    stroke-dasharray="3,3" />
+                                                <line x1="0" y1="40" x2="300" y2="40" stroke="rgba(255,255,255,0.05)"
+                                                    stroke-dasharray="3,3" />
+                                                <line x1="0" y1="60" x2="300" y2="60" stroke="rgba(255,255,255,0.05)"
+                                                    stroke-dasharray="3,3" />
+                                                <line x1="0" y1="80" x2="300" y2="80" stroke="rgba(255,255,255,0.05)"
+                                                    stroke-dasharray="3,3" />
+                                                <line x1="0" y1="100" x2="300" y2="100" stroke="rgba(255,255,255,0.05)"
+                                                    stroke-dasharray="3,3" />
+
+                                                <!-- Left Y-Axis labels -->
+                                                <text x="5" y="24" fill="var(--text-dim)" font-size="8">500</text>
+                                                <text x="5" y="44" fill="var(--text-dim)" font-size="8">400</text>
+                                                <text x="5" y="64" fill="var(--text-dim)" font-size="8">300</text>
+                                                <text x="5" y="84" fill="var(--text-dim)" font-size="8">200</text>
+                                                <text x="5" y="104" fill="var(--text-dim)" font-size="8">100</text>
+
+                                                <!-- Chart Path -->
+                                                <path d="M 30,90 Q 60,60 95,75 T 160,50 T 220,80 T 270,40" fill="none"
+                                                    stroke="url(#blue-grad)" stroke-width="3" />
+
+                                                <!-- Highlight Dot & Tooltip -->
+                                                <circle cx="95" cy="75" r="4" fill="#3b82f6" stroke="#fff"
+                                                    stroke-width="1.5" />
+
+                                                <!-- Tooltip SVG Card -->
+                                                <g transform="translate(80, 45)">
+                                                    <rect x="0" y="0" width="35" height="15" rx="3"
+                                                        fill="rgba(20,20,30,0.85)" stroke="rgba(255,255,255,0.1)"
+                                                        stroke-width="0.5" />
+                                                    <text x="17.5" y="10" fill="#fff" font-size="7" text-anchor="middle"
+                                                        font-weight="bold">0.08%</text>
+                                                </g>
+
+                                                <!-- Definitions -->
+                                                <defs>
+                                                    <linearGradient id="blue-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                        <stop offset="0%" stop-color="#3b82f6" />
+                                                        <stop offset="100%" stop-color="#8b5cf6" />
+                                                    </linearGradient>
+                                                </defs>
+                                            </svg>
+                                        </div>
+
+                                        <div class="chart-actions">
+                                            <button class="btn btn-chart-cancel">Cancel</button>
+                                            <button class="btn btn-chart-next">Next Task</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Quick Stats Radial Skill Gap -->
+                                    <div class="glass-panel radial-widget-card">
+                                        <div class="radial-header">
+                                            <h3>Quick Stats</h3>
+                                        </div>
+
+                                        <div class="radial-chart-container">
+                                            <svg viewBox="0 0 100 100" class="radial-svg">
+                                                <circle cx="50" cy="50" r="40" fill="none"
+                                                    stroke="rgba(255,255,255,0.05)" stroke-width="8" />
+                                                <circle cx="50" cy="50" r="40" fill="none" stroke="url(#radial-grad)"
+                                                    stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="55.2"
+                                                    stroke-linecap="round" transform="rotate(-90 50 50)" />
+                                                <defs>
+                                                    <linearGradient id="radial-grad" x1="0%" y1="0%" x2="100%"
+                                                        y2="100%">
+                                                        <stop offset="0%" stop-color="#8b5cf6" />
+                                                        <stop offset="100%" stop-color="#3b82f6" />
+                                                    </linearGradient>
+                                                </defs>
+                                            </svg>
+                                            <div class="radial-text-overlay">
+                                                <span class="radial-subtitle">Skill Gap Score</span>
+                                                <span class="radial-score">78%</span>
+                                                <span class="radial-desc">Build program</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="radial-legend">
+                                            <div class="legend-item"><span class="dot blue"></span> Draws 0.0%</div>
+                                            <div class="legend-item"><span class="dot orange"></span> Range 0.4%
+                                            </div>
+                                            <div class="legend-item"><span class="dot purple"></span> Total Rules
+                                                4.534%
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- High Prins Bar Chart -->
+                                    <div class="glass-panel bar-widget-card">
+                                        <div class="bar-header">
+                                            <h3>High Prins</h3>
+                                            <div class="dropdown-select-small">Nosis <i
+                                                    class="fa-solid fa-chevron-down"></i></div>
+                                        </div>
+
+                                        <div class="bar-chart-container">
+                                            <svg viewBox="0 0 300 120" class="bar-chart-svg">
+                                                <!-- Y-Axis Labels -->
+                                                <text x="5" y="20" fill="var(--text-dim)" font-size="7">6000</text>
+                                                <text x="5" y="40" fill="var(--text-dim)" font-size="7">5000</text>
+                                                <text x="5" y="60" fill="var(--text-dim)" font-size="7">4000</text>
+                                                <text x="5" y="80" fill="var(--text-dim)" font-size="7">3000</text>
+                                                <text x="5" y="100" fill="var(--text-dim)" font-size="7">2000</text>
+
+                                                <!-- Bar Grid Background -->
+                                                <line x1="30" y1="20" x2="300" y2="20"
+                                                    stroke="rgba(255,255,255,0.03)" />
+                                                <line x1="30" y1="40" x2="300" y2="40"
+                                                    stroke="rgba(255,255,255,0.03)" />
+                                                <line x1="30" y1="60" x2="300" y2="60"
+                                                    stroke="rgba(255,255,255,0.03)" />
+                                                <line x1="30" y1="80" x2="300" y2="80"
+                                                    stroke="rgba(255,255,255,0.03)" />
+                                                <line x1="30" y1="100" x2="300" y2="100"
+                                                    stroke="rgba(255,255,255,0.03)" />
+
+                                                <!-- Vertical Bars -->
+                                                <rect x="40" y="70" width="8" height="40" fill="#4f46e5" rx="2" />
+                                                <rect x="60" y="50" width="8" height="60" fill="#6366f1" rx="2" />
+                                                <rect x="80" y="85" width="8" height="25" fill="#818cf8" rx="2" />
+                                                <rect x="100" y="30" width="8" height="80" fill="#a78bfa" rx="2" />
+                                                <rect x="120" y="65" width="8" height="45" fill="#3b82f6" rx="2" />
+                                                <rect x="140" y="90" width="8" height="20" fill="#60a5fa" rx="2" />
+                                                <rect x="160" y="45" width="8" height="65" fill="#c084fc" rx="2" />
+                                                <rect x="180" y="75" width="8" height="35" fill="#e879f9" rx="2" />
+                                                <rect x="200" y="20" width="8" height="90" fill="#8b5cf6" rx="2" />
+
+                                                <!-- Overlay Line Chart -->
+                                                <path d="M 44,80 Q 80,45 124,70 T 184,80 T 204,40" fill="none"
+                                                    stroke="#34d399" stroke-width="2" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- High Priority Floating Dialog (Absolutely Tracked Card Overlay) -->
+                        <div class="high-priority-glass-overlay glass-panel">
+                            <div class="priority-header">
+                                <span class="check-blue-circle"><i class="fa-solid fa-circle-check"></i></span>
+                                <h4>High-Priority</h4>
+                            </div>
+                            <ul class="priority-items-list">
+                                <li>Dad lines and urgent emails</li>
+                                <li>New assigned targets</li>
+                            </ul>
+                        </div>
+
+                        <!-- Location Floating Card at bottom right -->
+                        <div class="location-floating-card glass-panel">
+                            <div class="location-header">
+                                <i class="fa-solid fa-location-dot"></i> Location
+                            </div>
+                            <div class="location-body">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                                    alt="Away User" class="location-user-avatar">
+                                <div class="location-details-text">
+                                    <span class="user-location-name">Away Status</span>
+                                    <span class="user-location-sub">Active elsewhere</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- OTHER TABS (FALLBACK CONTENTS) -->
+                    <div id="tab-decisions" class="tab-content" style="display: none;">
+                        <div class="widget-grid">
+                            <div class="glass-panel widget-card col-12">
+                                <div class="widget-header">
+                                    <h3><i class="fa-solid fa-shield-halved"></i> Actionable Decision Stream</h3>
+                                </div>
+                                <div id="decision-intelligence-feed"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-emails" class="tab-content" style="display: none;">
+                        <div class="widget-grid">
+                            <div class="glass-panel widget-card col-12">
+                                <div class="widget-header">
+                                    <h3><i class="fa-solid fa-envelope-open-text"></i> Smart Email Inbox</h3>
+                                </div>
+                                <div id="email-inbox-feed"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-tasks" class="tab-content" style="display: none;">
+                        <div class="widget-grid">
+                            <div class="glass-panel widget-card col-12">
+                                <div class="widget-header">
+                                    <h3><i class="fa-solid fa-list-check"></i> AI Scheduled Backlog</h3>
+                                    <button class="btn btn-primary" style="padding: 6px 12px;"
+                                        onclick="triggerAISort()"><i class="fa-solid fa-wand-magic-sparkles"></i> AI
+                                        Re-Schedule</button>
+                                </div>
+                                <div class="todo-list" id="full-tasks-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-career" class="tab-content" style="display: none;">
+                        <div class="widget-grid">
+                            <div class="glass-panel widget-card col-8">
+                                <div class="widget-header">
+                                    <h3><i class="fa-solid fa-route"></i> Skills Gap & Learning Paths</h3>
+                                </div>
+                                <div class="assessment-results" id="career-coaching-details"></div>
+                            </div>
+                            <div class="glass-panel widget-card col-4">
+                                <div class="widget-header">
+                                    <h3><i class="fa-solid fa-award"></i> Certifications</h3>
+                                </div>
+                                <div id="recommended-certifications"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- AI DRAFT MODAL -->
+    <div class="modal-overlay" id="draft-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-wand-magic-sparkles text-gradient"></i> AI Suggested Response</h3>
+                <button class="close-btn" onclick="closeDraftModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;">Suggested response
+                    based
+                    on email content:</p>
+                <div class="draft-box" id="draftText" contenteditable="true">
+                    Hi Marcus, I have reviewed the Q3 Compensation Strategy data. The parameters are in order. Let's
+                    schedule the session for Friday at 10:00 AM as proposed.
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                <button class="btn btn-secondary" onclick="closeDraftModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="sendMockDraft()">Send Response</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>

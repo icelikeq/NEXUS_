@@ -1,0 +1,58 @@
+# Version control ignores for nexus-os
+
+# Local env / secret files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Python virtual environment folders / libraries installed in root
+bin/
+include/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+alembic/
+alembic-*/
+greenlet/
+greenlet-*/
+mako/
+mako-*/
+markupsafe/
+markupsafe-*/
+pyrefly/
+pyrefly-*/
+sqlalchemy/
+sqlalchemy-*/
+typing_extensions-*/
+typing_extensions.py
+
+# Databases
+backend/nexus_os.db
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
