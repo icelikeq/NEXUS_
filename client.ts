@@ -1,10 +1,13 @@
-import { createBrowserClient } from "@supabase/ssr";
+/**
+ * client.ts — Auth client stub
+ * Supabase has been removed. Authentication is handled by the FastAPI
+ * backend (http://localhost:8000/api/auth/*) using SQLite + JWT tokens.
+ *
+ * This file is retained for compatibility but is no longer used by the
+ * vanilla-JS frontend (index.html / app.js).
+ */
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-export const createClient = () =>
-    createBrowserClient(
-        supabaseUrl!,
-        supabaseKey!,
-    );
+export const createClient = () => {
+    // No-op: auth is handled via fetch() calls to the FastAPI backend.
+    return null;
+};

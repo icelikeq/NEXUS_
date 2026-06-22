@@ -5,6 +5,7 @@ from typing import Optional, List
 from datetime import datetime, timedelta
 from jose import JWTError
 import httpx # Moved httpx import here as it's used in google_oauth_callback
+import uuid
 
 from sqlalchemy.orm import Session
 from app.db.session import get_db
@@ -182,7 +183,7 @@ async def signup_user(request: SignupRequest, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="User with this email already exists.")
 
     # Create a new user profile in your database
-    new_user_id = f"user_{len(db.query(Profile).all()) + 1}" # Simple mock ID
+    new_user_id = f"user_{uuid.uuid4().hex[:12]}"
     new_profile = Profile(
         id=new_user_id,
         email=request.email,

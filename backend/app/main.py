@@ -33,6 +33,10 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 # CORS middleware
+# IMPORTANT: Do NOT put "*" in allow_origins when allow_credentials=True.
+# Browsers reject that combination with a CORS error ("Failed to fetch").
+# Instead we list explicit origins. For file:// pages the browser sends
+# Origin: null, so we also accept that via allow_origins=["null"].
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,

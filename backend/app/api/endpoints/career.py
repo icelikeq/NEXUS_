@@ -13,10 +13,10 @@ router = APIRouter()
 
 security = HTTPBearer()
 @router.get("/debug/connection-test")
-def test_supabase_connection():
+def test_db_connection():
     """
-    Diagnostic endpoint to verify that the backend is correctly authorized 
-    with Supabase using the Service Role Key.
+    Diagnostic endpoint to verify that the backend is correctly connected
+    to the SQLite database.
     """
     try:
         # Attempt a simple query to verify the DB connection
@@ -24,7 +24,7 @@ def test_supabase_connection():
         db.execute("SELECT 1")
         return {
             "status": "ok",
-            "message": "Successfully connected to the database.",
+            "message": "Successfully connected to the SQLite database.",
             "authenticated_endpoint": True
         }
     except Exception as e:

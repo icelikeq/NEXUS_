@@ -17,19 +17,19 @@ const STATE = {
     selectedGoals: [],
     connectedServices: [],
     profile: {
-        id: null, // Will be populated from Supabase after login/signup
+        id: null, // Populated from backend after login/signup
         name: '',
         currentRole: '',
         targetRole: '',
         experience: 4,
         industry: '',
         skills: []
-    }, // This will be populated from Supabase 'profiles' table
+    }, // Populated from the SQLite 'profiles' table via FastAPI
     careerMetrics: null,
-    emails: [], // Will be populated from the backend
-    tasks: [], // Will be populated from the backend
-    decisions: [], // Will be populated from the backend
-    isVoiceRecognitionActive: false // New state for voice recognition
+    emails: [], // Populated from the backend
+    tasks: [], // Populated from the backend
+    decisions: [], // Populated from the backend
+    isVoiceRecognitionActive: false
 };
 
 // WEB AUDIO API GLOBALS for Voice Visualizer
@@ -120,12 +120,19 @@ async function handleGoogleLogin() {
 async function handleSignup() {
     const email = document.getElementById('auth-email').value;
     const password = document.getElementById('auth-password').value;
+    const fullName = document.getElementById('auth-fullname')?.value?.trim() || '';
 
     if (!email || !password) {
         displayMessage('Please enter your email and password.', 'error');
         return;
     }
 
+    if (password.length < 8) {
+        displayMessage('Password must be at least 8 characters long.', 'error');
+        return;
+    }
+
+    toggleAuthLoading(true);
     try {
         const response = await fetch(`${API_BASE_URL}/api/auth/signup`, {
             method: 'POST',
@@ -133,7 +140,7 @@ async function handleSignup() {
             body: JSON.stringify({
                 email,
                 password,
-                full_name: email.split('@')[0] // Use the email prefix as a default name
+                full_name: fullName || email.split('@')[0]
             }),
         });
 
@@ -147,15 +154,7 @@ async function handleSignup() {
 
         console.log('Signup successful!', data);
 
-        if (data.email_confirmation_required) {
-            // Supabase project has email confirmation enabled
-            displayMessage(
-                'Account created! Please check your inbox and verify your email before signing in.',
-                'info'
-            );
-            navigateTo('auth');
-        } else if (data.access_token) {
-            // Auto-confirm is ON — we got a live session back
+        if (data.access_token) {
             displayMessage('Account created! Taking you to setup...', 'success');
             localStorage.setItem('app.auth.token', data.access_token);
             localStorage.setItem('app.auth.refresh_token', data.refresh_token);
@@ -163,7 +162,7 @@ async function handleSignup() {
                 STATE.profile.id = data.user.id;
                 STATE.profile.name = data.user.full_name || data.user.email || 'User';
             }
-            await initializeDashboard();
+            startOnboarding();
         } else {
             displayMessage('Signup initiated. Check your email for a verification link.', 'info');
             navigateTo('auth');
@@ -232,6 +231,14 @@ function switchAuthMode(mode) {
     // Tab highlight
     document.getElementById('auth-tab-login')?.classList.toggle('active', !isSignup);
     document.getElementById('auth-tab-signup')?.classList.toggle('active', isSignup);
+
+    // Show/hide full name field for signup
+    const nameGroup = document.getElementById('auth-name-group');
+    if (nameGroup) nameGroup.style.display = isSignup ? 'block' : 'none';
+
+    // Show/hide password strength meter for signup
+    const strengthBar = document.getElementById('password-strength-bar');
+    if (strengthBar) strengthBar.style.display = isSignup ? 'flex' : 'none';
 
     // Button label
     const btn = document.getElementById('auth-submit-btn');
@@ -413,9 +420,9 @@ function runSimulationLoader() {
 }
 
 /**
- * Persists the onboarding state to Supabase 'profiles' table.
+ * Persists the onboarding state to the SQLite 'profiles' table via FastAPI.
  */
-// Changed to persist onboarding state to the backend API
+// Persists onboarding state to the backend API
 async function saveOnboardingData() {
     const accessToken = getAccessToken();
     if (!accessToken || !STATE.profile.id) {
@@ -1397,6 +1404,37 @@ function toggleAuthLoading(isLoading) {
     } else if (spinner) {
         spinner.style.display = 'none';
     }
+}
+
+/**
+ * Real-time password strength evaluation and visual feedback.
+ */
+function updatePasswordStrength(password) {
+    const fill = document.getElementById('strength-fill');
+    const label = document.getElementById('strength-label');
+    if (!fill || !label) return;
+
+    let score = 0;
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    const levels = [
+        { width: '10%', color: '#f43f5e', text: 'Too weak' },
+        { width: '25%', color: '#f59e0b', text: 'Weak' },
+        { width: '50%', color: '#f59e0b', text: 'Fair' },
+        { width: '75%', color: '#10b981', text: 'Strong' },
+        { width: '90%', color: '#10b981', text: 'Very strong' },
+        { width: '100%', color: '#059669', text: 'Excellent' },
+    ];
+
+    const level = levels[Math.min(score, levels.length - 1)];
+    fill.style.width = password.length === 0 ? '0%' : level.width;
+    fill.style.background = level.color;
+    label.textContent = password.length === 0 ? '' : level.text;
+    label.style.color = level.color;
 }
 
 // --- Keyboard Shortcut Handling ---
